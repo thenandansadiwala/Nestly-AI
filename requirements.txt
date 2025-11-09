@@ -1,0 +1,4 @@
+streamlit
+fastapi
+google-genai
+python-dotenv
