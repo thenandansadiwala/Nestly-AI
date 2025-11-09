@@ -1,127 +1,120 @@
-# 🥗 FoodLens AI
+# 🏠 PG Finder API using Gemini + FastAPI
 
-A modern web application that uses the **Google Gemini AI** to recognize food from an image, allowing users to get a detailed nutritional breakdown tailored for fitness enthusiasts.  
-This project is built with a **FastAPI backend** and a **Streamlit frontend**.
-
----
-
-## ✨ Features
-
-- **AI-Powered Food Recognition:** Upload an image of any meal and let the Gemini Vision model identify it.  
-- **Multiple Suggestions:** The AI provides up to 5 possible names for the food, ensuring higher accuracy.  
-- **Manual Correction:** Users can manually enter or correct the food name.  
-- **Detailed Nutritional Analysis:** Get a gym-focused breakdown including calories, protein, carbs, fat, fiber, and sugar.  
-- **Decoupled Architecture:** A robust FastAPI backend handles the AI logic, while a user-friendly Streamlit frontend provides the interface.  
-- **Interactive UI:** A simple, step-by-step process makes the app intuitive and easy to use.  
+This project provides a simple API built with **FastAPI** that uses **Google Gemini 2.5 Flash** and **Google Maps / Search tools** to find nearby Paying Guest (PG) accommodations, hostels, or co-living spaces based on specific location.
 
 ---
 
-## 🛠️ Technology Stack
+## 🚀 Features
 
-| Component | Technology |
+- Fetches **nearby PGs** using Gemini’s real-world search and maps capabilities  
+- Returns clean **structured JSON** output  
+- Includes details like:
+  - 🏘️ Name
+  - 📍 Address
+  - ⭐ Rating
+  - 💬 Review Count
+  - ☎️ Phone Number
+- Configurable search radius and number of PGs to return  
+- Built using **FastAPI** for high performance and easy integration
+
+---
+
+## 🧠 Tech Stack
+
+| Component | Description |
 |------------|-------------|
-| **Backend** | Python, FastAPI, Uvicorn |
-| **Frontend** | Streamlit |
-| **AI Model** | Google Gemini Models |
-| **Core Libraries** | requests, Pillow, python-dotenv (optional for security) |
+| **FastAPI** | Web framework for building APIs |
+| **Google Gemini API** | Used for content generation and data retrieval |
+| **Google Maps / Search Tools** | Used to fetch accurate PG information |
+| **Python-dotenv** | Loads environment variables securely from `.env` |
 
 ---
 
-## 🚀 Getting Started
+## 📦 Setup & Installation
 
-Follow these instructions to set up and run the project on your local machine.
-
-### 1. Prerequisites
-
-- Python 3.8+  
-- Git  
-- A **Google Gemini API Key** → Get one from [Google AI Studio](https://makersuite.google.com/).
-
-### 2. Clone the Repository
-
+### 1️⃣ Clone the repository
 ```bash
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
+git clone https://github.com/<your-username>/pg-finder-gemini-api.git
+cd pg-finder-gemini-api
 ```
 
-### 3. Set Up a Virtual Environment
-
-It's highly recommended to use a virtual environment to manage project dependencies.
-
+### 2️⃣ Create a virtual environment
 ```bash
-# For Mac/Linux
-python3 -m venv venv
-source venv/bin/activate
-
-# For Windows
 python -m venv venv
-.venv\Scripts\activate
 ```
 
-### 4. Install Dependencies
+### 3️⃣ Activate the environment
+- **Windows:**
+  ```bash
+  venv\Scripts\activate
+  ```
+- **Mac/Linux:**
+  ```bash
+  source venv/bin/activate
+  ```
 
-Install all the required Python libraries using the `requirements.txt` file.
-
+### 4️⃣ Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure Your API Key
+### 5️⃣ Set up environment variables
 
-Open the `gemini_client.py` file and replace the placeholder with your actual Google Gemini API key.  
-
-> 💡 For better security, consider using **environment variables** to store your API key.
+Create a file named **`.env`** in the project root and add:
+```bash
+gemini_api_key=your_google_gemini_api_key_here
+```
 
 ---
 
-## ▶️ How to Run the Application
+## 🧩 API Endpoints
 
-This project has two parts — backend and frontend — that need to be run **simultaneously** in separate terminal windows.
+### **POST** `/get_nearby_pgs`
 
-### Step 1: Start the Backend API Server
+**Description:**  
+Fetches nearby Paying Guest accommodations within the given radius.
 
-Run the FastAPI server using Uvicorn:
+**Request Body (JSON):**
+```json
+{
+  "latitude": 12.9716,
+  "longitude": 77.5946,
+  "radius_km": 2,
+  "num_pgs": 5
+}
+```
+
+**Response Example:**
+```json
+{
+  "accommodations": [
+    {
+      "name": "CENTRAL PG FOR MEN",
+      "address": "20, Circular St, Shanti Nagar, Bengaluru, Karnataka 560027, India",
+      "rating": 4.9,
+      "reviewCount": 164,
+      "phoneNumber": "+91 95380 75811"
+    },
+    {
+      "name": "Urbn Stay Women's PG",
+      "address": "328/A, 2nd Cross Lakshmi Rd, Bengaluru, Karnataka 560027, India",
+      "rating": 4.6,
+      "reviewCount": 81,
+      "phoneNumber": "+91 63620 05763"
+    }
+  ]
+}
+```
+
+---
+
+## ▶️ Run the API
 
 ```bash
 uvicorn api:app --reload
 ```
 
-You should see output indicating that the server is running (usually at [http://127.0.0.1:8000](http://127.0.0.1:8000)).  
-Keep this terminal open.
+The app will start at:  
+👉 **http://127.0.0.1:8000**
 
-### Step 2: Start the Frontend Streamlit App
-
-Open a new terminal and activate the virtual environment again if necessary. Then, run the Streamlit application:
-
-```bash
-streamlit run app.py
-```
-
-This will automatically open a new tab in your web browser with the application running.  
-You are now ready to upload images! 🎉
-
----
-
-## 🔌 API Endpoints
-
-You can test the backend endpoints interactively at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
-
-| Method | Endpoint | Description |
-|--------|-----------|-------------|
-| **POST** | `/recognize-food/` | Accepts an image file (.jpg, .png) and returns a list of predicted food names. |
-| **GET** | `/get-nutrition/` | Accepts a `food_name` query parameter and returns its nutritional information. |
-| **GET** | `/` | Root endpoint to check if the API is running. |
-
----
-
-## 🔮 Future Improvements
-
-This project has a solid foundation that can be extended with more features:
-
-- **User Accounts & History:** Allow users to sign up, log their meals, and track their nutritional intake.  
-- **Database Integration:** Store nutritional data and user history in a database like SQLite or PostgreSQL.  
-- **Barcode Scanning:** Add functionality to scan barcodes on packaged foods for instant nutritional data.  
-- **Dockerize Application:** Containerize the frontend and backend for easier deployment.  
-- **CI/CD Pipeline:** Implement a CI/CD pipeline using GitHub Actions to automate testing and deployment.
-
-
+Open `http://127.0.0.1:8000/docs` for Swagger UI to test endpoints easily.
